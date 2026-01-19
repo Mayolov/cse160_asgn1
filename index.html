@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASGN1: WebGL Paint Program</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        canvas {
+            border: 1px solid black;
+            display: block;
+            margin: 20px 0;
+        }
+        .controls {
+            margin: 10px 0;
+        }
+        .control-group {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+        }
+        input[type="range"] {
+            width: 200px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        .active {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #awesomeNote {
+            background-color: #ffffcc;
+            padding: 10px;
+            margin: 20px 0;
+            border: 1px solid #ffcc00;
+        }
+    </style>
+</head>
+<body>
+    <h1>ASGN1: WebGL Paint Program</h1>
+    
+    <div id="awesomeNote">
+        <strong>Extra Features:</strong>
+        <ul>
+            <li>Alpha transparency slider for translucent paint effects</li>
+            <li>Manual triangle mode - click 3 points to create custom triangles</li>
+            <li>Eraser mode - draw with background color to erase shapes</li>
+            <li>Undo/Redo functionality - step backward and forward through your drawing history (Ctrl+Z / Ctrl+Y)</li>
+        </ul>
+    </div>
+
+    <canvas id="webgl" width="400" height="400"></canvas>
+    
+    <div id="statusMessage" style="min-height: 20px; font-weight: bold; color: #2196F3;"></div>
+
+    <div class="controls">
+        <div class="control-group">
+            <h3>Shape Type</h3>
+            <button id="pointBtn" class="active">Point</button>
+            <button id="triangleBtn">Triangle</button>
+            <button id="circleBtn">Circle</button>
+            <button id="manualTriangleBtn">Manual Triangle</button>
+            <button id="eraserBtn">Eraser</button>
+        </div>
+
+        <div class="control-group">
+            <h3>Shape Size</h3>
+            <label for="sizeSlider">Size:</label>
+            <input type="range" id="sizeSlider" min="1" max="50" value="10">
+            <span id="sizeValue">10</span>
+        </div>
+
+        <div class="control-group">
+            <h3>Color (RGB)</h3>
+            <label for="redSlider">Red:</label>
+            <input type="range" id="redSlider" min="0" max="255" value="253">
+            <span id="redValue">255</span><br>
+            
+            <label for="greenSlider">Green:</label>
+            <input type="range" id="greenSlider" min="0" max="255" value="0">
+            <span id="greenValue">0</span><br>
+            
+            <label for="blueSlider">Blue:</label>
+            <input type="range" id="blueSlider" min="0" max="255" value="0">
+            <span id="blueValue">0</span><br>
+            
+            <label for="alphaSlider">Alpha (Transparency):</label>
+            <input type="range" id="alphaSlider" min="0" max="100" value="100">
+            <span id="alphaValue">100</span>%
+        </div>
+
+        <div class="control-group">
+            <h3>Circle Segments</h3>
+            <label for="segmentsSlider">Segments:</label>
+            <input type="range" id="segmentsSlider" min="3" max="50" value="10">
+            <span id="segmentsValue">10</span>
+        </div>
+
+        <div class="control-group">
+            <h3>Actions</h3>
+            <button id="undoBtn">Undo</button>
+            <button id="redoBtn">Redo</button>
+            <button id="clearBtn">Clear Canvas</button>
+        </div>
+    </div>
+
+    <script src="./lib/webgl-utils.js"></script>
+    <script src="./lib/webgl-debug.js"></script>
+    <script src="./lib/cuon-utils.js"></script>
+    <script src="Point.js"></script>
+    <script src="Triangle.js"></script>
+    <script src="Circle.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
